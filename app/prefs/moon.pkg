@@ -1,8 +1,0 @@
-pkgtype(kind: "library")
-
-import {
-  "mizchi/js_browser/dom",
-  "mmm/app/web",
-}
-
-supported_targets = "js"
