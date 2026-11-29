@@ -1,0 +1,20 @@
+# main の保護が `check` の合格を求めるので、枠だけ残す。
+# 確かめるものがまだ無いので中身は空。実装を足すとき、確かめをここに足す。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# 同じブランチで重なったら古いほうは捨てる
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
